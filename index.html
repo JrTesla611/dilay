@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --glass-bg: rgba(255,255,255,0.08);
+    --glass-border: rgba(255,255,255,0.18);
+    --glass-shine: rgba(255,255,255,0.35);
+    --accent: #60efff;
+    --accent2: #a78bfa;
+    --text: #f0f4ff;
+    --muted: rgba(240,244,255,0.55);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: #070b14;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── Animated gradient background ── */
+  .bg-orbs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, #3b3bff 0%, transparent 70%);
+    top: -200px; left: -150px;
+    animation-duration: 20s;
+  }
+  .orb-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+    bottom: -100px; right: -120px;
+    animation-duration: 25s;
+    animation-delay: -8s;
+  }
+  .orb-3 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+    top: 40%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 15s;
+    animation-delay: -4s;
+    opacity: 0.3;
+  }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(40px, -30px) scale(1.05); }
+    66%  { transform: translate(-20px, 50px) scale(0.97); }
+    100% { transform: translate(30px, 20px) scale(1.03); }
+  }
+
+  /* ── Noise grain overlay ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    opacity: 0.5;
+  }
+
+  /* ── Layout ── */
+  .page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    padding: 48px 40px 44px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.06) inset,
+      0 32px 80px rgba(0,0,0,0.55),
+      0 0 60px rgba(96,239,255,0.06);
+    animation: cardIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── Top shine streak ── */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-shine), transparent);
+    border-radius: 50%;
+  }
+
+  /* ── Liquid highlight blob inside card ── */
+  .card::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(96,239,255,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ── Photo ── */
+  .photo-ring {
+    width: 120px; height: 120px;
+    margin: 0 auto 28px;
+    position: relative;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), #3b3bff);
+    box-shadow:
+      0 0 30px rgba(96,239,255,0.35),
+      0 0 60px rgba(139,92,246,0.2);
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+  @keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 30px rgba(96,239,255,0.35), 0 0 60px rgba(139,92,246,0.2); }
+    50%       { box-shadow: 0 0 45px rgba(96,239,255,0.55), 0 0 80px rgba(139,92,246,0.35); }
+  }
+
+  .photo-wrap {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #1a1f30;
+    border: 2px solid rgba(255,255,255,0.08);
+  }
+
+  .photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: brightness(1.05) contrast(1.03);
+  }
+
+  /* Placeholder silhouette when no real photo */
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #1a2240 0%, #0d1120 100%);
+    color: rgba(255,255,255,0.15);
+    font-size: 52px;
+    user-select: none;
+  }
+
+  /* ── Name & role ── */
+  .name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+    animation: fadeUp 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .role {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    animation: fadeUp 0.9s 0.35s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s 0.45s both;
+  }
+
+  /* ── Bio ── */
+  .bio {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 28px;
+    animation: fadeUp 0.9s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .bio strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* ── Tags ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 32px;
+    animation: fadeUp 0.9s 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+  .tag:hover {
+    background: rgba(96,239,255,0.1);
+    border-color: rgba(96,239,255,0.4);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(96,239,255,0.15);
+  }
+
+  /* ── Social Links ── */
+  .links {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    animation: fadeUp 0.9s 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(12px);
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    transition: left 0.4s ease;
+  }
+  .link-btn:hover::before { left: 100%; }
+  .link-btn:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.28);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .link-btn svg { flex-shrink: 0; }
+
+  /* ── Status dot ── */
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 28px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    animation: fadeUp 0.9s 0.8s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 480px) {
+    .card { padding: 40px 28px 36px; border-radius: 28px; }
+    .photo-ring { width: 108px; height: 108px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<main class="page">
+  <div class="card">
+
+    <!-- PHOTO: replace src with your portrait -->
+    <div class="photo-ring">
+      <div class="photo-wrap">
+        <img src="dilay.png" alt="My photo">
+      </div>
+    </div>
+
+    <h1 class="name">Dilay Ismayilli</h1>
+    <p class="role"> Entrepreneur · Money · BusinessWoman</p>
+
+    <div class="divider"></div>
+
+    <p class="bio">
+    13 years old with a <strong>future entrepreneur mindset</strong> — passionate about
+    music, books, leadership, and turning small ideas into something bigger.
+    Red is my color because bold things stand out.
+    Powered by creativity, confidence, ice cream, fried potatoes,
+    and endless love for düşbərə ❤️
+    </p>
+
+    <div class="tags">
+      <span class="tag">Daddy's girl</span>
+      <span class="tag">Creative Thinker</span>
+      <span class="tag">Money</span>
+      <span class="tag">Swim</span>
+      <span class="tag">Music</span>
+      <span class="tag">Travel</span>
+      <span class="tag">Family</span>
+    </div>
+
+    <div class="links">
+    <a href="tel:+994558853385" class="link-btn">
+        <!-- Phone icon -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.78.59 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.11a2 2 0 0 1 2.11-.45c.84.27 1.72.47 2.62.59A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        +994 55 885 33 85
+    </a>
+    </div>
+
+    <div class="status">
+      <span class="dot"></span>
+      Not Available to Call (Only Important Cases)
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
